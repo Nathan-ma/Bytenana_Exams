@@ -1,9 +1,24 @@
 import React from "react";
 import "./App.css";
 
+// Define the User interface
+interface User {
+  id: number;
+  name: string;
+  username: string;
+  email: string;
+  phone: string;
+  company: {
+    name: string;
+  };
+  address: {
+    city: string;
+  };
+}
+
 function App() {
   // Static users - Candidate will replace this with API fetch
-  const users = [
+  const users: User[] = [
     {
       id: 1,
       name: "Leanne Graham",
@@ -36,7 +51,12 @@ function App() {
   );
 }
 
-function UserCard({ user }) {
+// Type the props for UserCard
+interface UserCardProps {
+  user: User;
+}
+
+function UserCard({ user }: UserCardProps) {
   return (
     <div className="user-card">
       <div className="user-header">
